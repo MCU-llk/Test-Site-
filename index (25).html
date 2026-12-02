@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BrandName | Your Main Value Proposition Goes Here</title>
+  <meta name="description" content="One or two sentences describing what BrandName does and who it helps." />
+
+  <!-- Fonts: Plus Jakarta Sans, Inter, Playfair Display, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v4 (official browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- ================= THEME DEFAULTS (the live customizer overrides these at runtime) ================= -->
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}.progress-line{transform:none!important}</style></noscript>
+  <style type="text/tailwindcss">
+    @theme static {
+      --color-brand:       #4F46E5;
+      --color-brand-hover: #4338CA;
+      --color-brand-soft:  #EEF2FF;
+      --color-ink:         #0F172A;
+      --color-muted:       #475569;
+      --color-bg:          #FFFFFF;
+      --color-surface:     #F8FAFC;
+      --color-border:      #E2E8F0;
+    }
+  </style>
+  <style>
+    :root {
+      --color-on-brand: #FFFFFF;
+      --font-head: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-accent: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      --r-btn: 10px; --r-card: 12px; --r-field: 10px; --r-chip: 10px; --r-avatar: 9999px;
+      --card-shadow: none;
+      --card-border: var(--color-border);
+      --header-bg: var(--color-bg);
+      --header-blur: none;
+    }
+    body { font-family: var(--font-body); color: var(--color-muted); background: var(--color-bg); -webkit-font-smoothing: antialiased; transition: background-color .25s, color .25s; }
+    h1, h2, h3 { font-family: var(--font-head); color: var(--color-ink); }
+    ::placeholder { color: var(--color-muted); opacity: .7; }
+    :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+    .container-x { max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
+    @media (min-width: 640px) { .container-x { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .container-x { padding: 0 2rem; } }
+    .section { padding: 4rem 0; }
+    @media (min-width: 640px) { .section { padding: 6rem 0; } }
+    .site-header { background: var(--header-bg); -webkit-backdrop-filter: var(--header-blur); backdrop-filter: var(--header-blur); }
+    .card { border-radius: var(--r-card); border: 1px solid var(--card-border); background: var(--color-bg); padding: 1.5rem; box-shadow: var(--card-shadow); }
+    .r-chip { border-radius: var(--r-chip); }
+    .r-btn { border-radius: var(--r-btn); }
+    .r-avatar { border-radius: var(--r-avatar); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-btn); padding: .75rem 1.25rem; font-family: var(--font-accent); font-size: .875rem; font-weight: 600; transition: background-color .15s; }
+    .btn-primary { background: var(--color-brand); color: var(--color-on-brand); }
+    .btn-primary:hover { background: var(--color-brand-hover); }
+    .btn-secondary { border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-ink); }
+    .btn-secondary:hover { background: var(--color-surface); }
+    .step { background: var(--color-brand); color: var(--color-on-brand); border-radius: var(--r-avatar); font-family: var(--font-accent); }
+    .badge-soft { background: var(--color-brand-soft); color: var(--color-brand); font-family: var(--font-accent); }
+    .input { margin-top: .25rem; width: 100%; border-radius: var(--r-field); border: 1px solid var(--color-border); background: var(--color-surface); padding: .75rem 1rem; font-size: .875rem; color: var(--color-ink); }
+    .input:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 3px var(--color-brand-soft); }
+    .tab-btn { color: var(--color-muted); font-family: var(--font-accent); border-radius: var(--r-btn); transition: background-color .15s; }
+    .tab-btn[aria-selected="true"] { background: var(--color-bg); color: var(--color-ink); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+    .f-soft { fill: var(--color-brand-soft); } .f-brand { fill: var(--color-brand); }
+    .f-tint { fill: color-mix(in srgb, var(--color-brand) 30%, var(--color-bg)); }
+    .f-bg { fill: var(--color-bg); } .s-on { stroke: var(--color-on-brand); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } * { transition: none !important; } }
+
+
+    /* ===== Premium layer: depth, glow, bento, motion ===== */
+    :root { --elev: 0 1px 1px rgb(15 23 42 / .04), 0 4px 8px -2px rgb(15 23 42 / .06), 0 12px 24px -6px rgb(15 23 42 / .08), 0 32px 64px -16px rgb(15 23 42 / .22); --elev-hover: 0 2px 2px rgb(15 23 42 / .05), 0 10px 20px -4px rgb(15 23 42 / .1), 0 28px 48px -10px rgb(15 23 42 / .2); }
+    .input { box-shadow: inset 0 1px 2px rgb(15 23 42 / .08); transition: box-shadow .2s, border-color .2s, transform .2s; }
+    .input:hover { border-color: color-mix(in srgb, var(--color-brand) 45%, var(--color-border)); }
+    .input:focus { box-shadow: 0 0 0 4px var(--color-brand-soft), inset 0 1px 2px rgb(15 23 42 / .04); transform: translateY(-1px); }
+    .grid-bg { background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 22%, transparent) 1px, transparent 1px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%); opacity: .5; }
+    .glow { position: absolute; border-radius: 9999px; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 38%, transparent), transparent); filter: blur(30px); }
+    .pill-shimmer { border: 1px solid transparent; background: linear-gradient(var(--color-bg), var(--color-bg)) padding-box, linear-gradient(110deg, var(--color-border) 30%, var(--color-brand) 50%, var(--color-border) 70%) border-box; background-size: 100% 100%, 250% 100%; animation: shimmer 3.2s linear infinite; }
+    @keyframes shimmer { to { background-position: 0 0, -250% 0; } }
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .floaty { animation: floaty 6s ease-in-out infinite; }
+    .text-grad { background: linear-gradient(100deg, var(--color-brand), color-mix(in srgb, var(--color-brand) 35%, var(--color-ink))); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .mock { border: 1px solid var(--card-border); border-radius: calc(var(--r-card) + 6px); background: var(--color-bg); box-shadow: var(--elev); overflow: hidden; }
+    .mock-bar { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
+    .mock-dot { width: .65rem; height: .65rem; border-radius: 9999px; background: var(--color-border); }
+    .mock-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 9999px; background: var(--color-bg); border: 1px solid var(--color-border); padding: .25rem .9rem; font-size: .75rem; text-align: center; }
+    .mock-tab { border-radius: var(--r-btn); padding: .3rem .7rem; font-size: .75rem; font-weight: 600; color: var(--color-muted); font-family: var(--font-accent); }
+    .mock-tab[aria-selected="true"] { background: var(--color-brand-soft); color: var(--color-brand); }
+    .mock-tile { border: 1px solid var(--color-border); border-radius: var(--r-chip); padding: 1rem; background: var(--color-bg); }
+    .bar { height: .5rem; border-radius: 9999px; background: var(--color-border); }
+    .bar-brand { background: var(--color-brand); }
+    .bento { position: relative; overflow: hidden; border: 1px solid var(--card-border); border-radius: var(--r-card); background: linear-gradient(180deg, var(--color-surface), var(--color-bg)); box-shadow: var(--card-shadow); padding: 1.5rem; }
+    .bento:hover { border-color: color-mix(in srgb, var(--color-brand) 40%, var(--color-border)); box-shadow: var(--elev-hover); }
+    .viz { position: relative; height: 11rem; overflow: hidden; border-radius: calc(var(--r-card) * .7); background: var(--color-bg); border: 1px solid var(--color-border); }
+    .chip-float { position: absolute; display: inline-flex; align-items: center; gap: .4rem; border: 1px solid var(--color-border); border-radius: 9999px; background: var(--color-bg); padding: .3rem .7rem; font-size: .75rem; font-weight: 600; color: var(--color-ink); box-shadow: 0 8px 20px -8px rgb(15 23 42 / .3); }
+    .notif { display: flex; align-items: center; gap: .6rem; width: 78%; border: 1px solid var(--color-border); border-radius: var(--r-chip); background: var(--color-bg); padding: .6rem .75rem; box-shadow: 0 10px 24px -10px rgb(15 23 42 / .3); }
+    .ico { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2rem; height: 2rem; border-radius: var(--r-avatar); background: var(--color-brand-soft); color: var(--color-brand); }
+    .glass-badge { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: var(--r-chip); color: var(--color-brand); background: color-mix(in srgb, var(--color-brand) 12%, var(--color-bg)); border: 1px solid color-mix(in srgb, var(--color-brand) 28%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
+    .watermark { position: absolute; right: 1.25rem; top: .5rem; font-family: var(--font-head); font-size: 5.5rem; font-weight: 800; line-height: 1; color: color-mix(in srgb, var(--color-ink) 7%, transparent); pointer-events: none; user-select: none; }
+    .progress-line { height: 2px; background: linear-gradient(90deg, var(--color-brand), color-mix(in srgb, var(--color-brand) 15%, transparent)); transform-origin: left; transform: scaleX(0); transition: transform 1.4s cubic-bezier(.2,.7,.2,1) .3s; }
+    .progress-line.in { transform: scaleX(1); }
+    .quote-mark { position: absolute; right: 1.25rem; top: 1rem; width: 4rem; height: 4rem; color: color-mix(in srgb, var(--color-brand) 14%, transparent); pointer-events: none; }
+    .faq-item { border: 1px solid var(--card-border); border-radius: var(--r-card); background: var(--color-bg); box-shadow: var(--card-shadow); transition: border-color .2s, background-color .2s; }
+    .faq-item:hover { border-color: color-mix(in srgb, var(--color-brand) 40%, var(--color-border)); background: var(--color-surface); }
+    .faq-q { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.5rem; text-align: left; font-family: var(--font-head); font-size: 1rem; font-weight: 600; color: var(--color-ink); cursor: pointer; }
+    .faq-icon { flex: none; display: inline-flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border-radius: var(--r-avatar); background: var(--color-brand-soft); color: var(--color-brand); transition: transform .35s ease; }
+    .faq-item.open .faq-icon { transform: rotate(135deg); }
+    .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .faq-item.open .faq-a { grid-template-rows: 1fr; }
+    .faq-a > div { overflow: hidden; }
+    .faq-a p { padding: 0 1.5rem 1.25rem; }
+    .lux { position: relative; border-radius: calc(var(--r-card) + 8px); padding: 1px; background: linear-gradient(135deg, var(--color-brand), transparent 38%, color-mix(in srgb, var(--color-brand) 60%, transparent)); box-shadow: 0 0 70px -12px color-mix(in srgb, var(--color-brand) 50%, transparent), var(--elev); }
+    .lux-inner { overflow: hidden; border-radius: calc(var(--r-card) + 7px); background: var(--color-bg); }
+    .lux-panel { position: relative; overflow: hidden; background: var(--color-ink); color: color-mix(in srgb, var(--color-bg) 78%, var(--color-ink)); }
+    .lux-panel h2 { color: var(--color-bg); }
+    .lux-ico { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r-chip); color: var(--color-bg); background: color-mix(in srgb, var(--color-bg) 14%, transparent); border: 1px solid color-mix(in srgb, var(--color-bg) 22%, transparent); }
+    .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+    .reveal.in { opacity: 1; transform: none; }
+    .switch { position: relative; width: 3rem; height: 1.7rem; border-radius: 9999px; background: var(--color-border); transition: background-color .25s; flex: none; }
+    .switch::after { content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.3rem; height: 1.3rem; border-radius: 9999px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .25s; }
+    .switch[aria-checked="true"] { background: var(--color-brand); }
+    .switch[aria-checked="true"]::after { transform: translateX(1.3rem); }
+    .stop-brand { stop-color: var(--color-brand); } .s-brand { stroke: var(--color-brand); } .s-line { stroke: var(--color-border); }
+    .chip-hide-sm { display: none; } @media (min-width: 640px) { .chip-hide-sm { display: inline-flex; } }
+    .logo-mark { color: var(--color-muted); opacity: .65; transition: opacity .2s; } .logo-mark:hover { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .pill-shimmer, .floaty { animation: none; } .progress-line { transform: none; } }
+
+
+    /* ===== Legal modals + cookie banner ===== */
+    .legal { margin: auto; inset: 0; width: min(46rem, calc(100% - 2rem)); max-height: min(85vh, 52rem); padding: 0; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--r-card); background: var(--color-bg); color: var(--color-muted); box-shadow: var(--elev); }
+    .legal[open] { display: flex; flex-direction: column; }
+    .legal::backdrop { background: rgb(9 13 22 / .6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .legal-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
+    .legal-head h2 { font-size: 1.15rem; font-weight: 700; }
+    .legal-x { border: 1px solid var(--color-border); border-radius: var(--r-chip); background: var(--color-bg); color: var(--color-ink); width: 2.25rem; height: 2.25rem; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+    .legal-x:hover { background: var(--color-surface); }
+    .legal-body { overflow-y: auto; padding: 1.5rem; font-size: .925rem; line-height: 1.7; }
+    .legal-body h3 { margin: 1.5rem 0 .4rem; font-size: 1rem; font-weight: 700; }
+    .legal-body p, .legal-body ul { margin-top: .5rem; }
+    .legal-body ul { padding-left: 1.2rem; list-style: disc; }
+    .legal-body a { color: var(--color-brand); text-decoration: underline; }
+    .legal-note { border: 1px dashed var(--color-brand); border-radius: var(--r-chip); background: var(--color-brand-soft); color: var(--color-ink); padding: .75rem 1rem; font-size: .85rem; }
+    .cookie { position: fixed; left: 1rem; right: 1rem; bottom: 4.75rem; z-index: 55; max-width: 25rem; border: 1px solid var(--color-border); border-radius: var(--r-card); background: var(--color-bg); box-shadow: var(--elev); padding: 1.25rem; }
+    .cookie[hidden] { display: none; }
+    @media (min-width: 640px) { .cookie { right: auto; bottom: 1rem; } }
+    .link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+    .link-btn:hover { color: var(--color-ink); }
+
+    /* ===== Customizer widget: fixed neutral colors on purpose, never themed ===== */
+    .cz, .cz * { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; box-sizing: border-box; }
+    .cz-pill { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: inline-flex; align-items: center; gap: .5rem; border: 1px solid #475569; border-radius: 9999px; background: #0F172A; color: #fff; padding: .7rem 1.1rem; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgb(0 0 0 / .3); cursor: pointer; }
+    .cz-pill:hover { background: #1E293B; }
+    .cz-panel { position: fixed; right: 1rem; bottom: 4.5rem; z-index: 60; width: min(21rem, calc(100vw - 2rem)); max-height: calc(100vh - 6.5rem); overflow-y: auto; border: 1px solid #CBD5E1; border-radius: 16px; background: #fff; color: #0F172A; box-shadow: 0 20px 50px rgb(0 0 0 / .3); font-size: 13px; line-height: 1.4; }
+    .cz-panel[hidden] { display: none; }
+    .cz-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #E2E8F0; font-size: 15px; font-weight: 700; position: sticky; top: 0; background: #fff; }
+    .cz-x { border: 0; background: transparent; color: #475569; font-size: 20px; line-height: 1; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+    .cz-x:hover { background: #F1F5F9; }
+    .cz-body { padding: 8px 16px 16px; }
+    .cz-group { margin-top: 14px; }
+    .cz-title { margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #475569; }
+    .cz-grid { display: grid; gap: 6px; }
+    .cz-grid.two { grid-template-columns: 1fr 1fr; }
+    .cz-opt { display: flex; align-items: center; gap: 8px; width: 100%; border: 1px solid #CBD5E1; border-radius: 8px; background: #fff; color: #0F172A; padding: 8px 10px; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .cz-opt small { display: block; font-weight: 400; color: #475569; font-size: 11px; }
+    .cz-opt:hover { border-color: #0F172A; }
+    .cz-opt[aria-pressed="true"] { border-color: #0F172A; background: #0F172A; color: #fff; }
+    .cz-opt[aria-pressed="true"] small { color: #CBD5E1; }
+    .cz-dot { flex: none; width: 22px; height: 22px; border-radius: 9999px; border: 2px solid #fff; box-shadow: 0 0 0 1px #94A3B8; }
+    .cz-actions { display: grid; gap: 6px; margin-top: 16px; }
+    .cz-copy { border: 0; border-radius: 8px; background: #0F172A; color: #fff; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .cz-copy:hover { background: #1E293B; }
+    .cz-reset { border: 1px solid #CBD5E1; border-radius: 8px; background: #fff; color: #0F172A; padding: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .cz-reset:hover { background: #F1F5F9; }
+  </style>
+
+  <!-- ================= THEME ENGINE: edit colors, fonts and shapes here ================= -->
+  <script>
+    (function () {
+      var THEMES = [
+        { id: 'indigo',   name: 'Executive Indigo',  tag: 'Modern Tech / SaaS',          brand: '#4F46E5', hover: '#4338CA', soft: '#EEF2FF', ink: '#0F172A', muted: '#475569', bg: '#FFFFFF', surface: '#F8FAFC', border: '#E2E8F0', onBrand: '#FFFFFF' },
+        { id: 'amber',    name: 'Obsidian & Amber',  tag: 'Luxury / Consulting',         brand: '#B45309', hover: '#92400E', soft: '#FEF3C7', ink: '#18181B', muted: '#52525B', bg: '#FFFFFF', surface: '#FAF8F5', border: '#E7E0D6', onBrand: '#FFFFFF' },
+        { id: 'emerald',  name: 'Forest Emerald',    tag: 'Health / Finance / Eco',      brand: '#047857', hover: '#065F46', soft: '#ECFDF5', ink: '#111827', muted: '#4B5563', bg: '#FFFFFF', surface: '#F4F7F5', border: '#DCE5DF', onBrand: '#FFFFFF' },
+        { id: 'coral',    name: 'Midnight & Coral',  tag: 'Creative / Lifestyle',        brand: '#E11D48', hover: '#BE123C', soft: '#FFF1F2', ink: '#0F172A', muted: '#334155', bg: '#FFFFFF', surface: '#FFFBF7', border: '#EADFD3', onBrand: '#FFFFFF' },
+        { id: 'slate',    name: 'Dark Mode Slate',   tag: 'Bold / Developer / Night',    brand: '#38BDF8', hover: '#0EA5E9', soft: '#0C4A6E', ink: '#F8FAFC', muted: '#94A3B8', bg: '#090D16', surface: '#111827', border: '#243044', onBrand: '#090D16', dark: true }
+      ];
+      var SANS = 'ui-sans-serif, system-ui, sans-serif';
+      var FONTS = [
+        { id: 'geometric', name: 'Modern Geometric', note: 'Plus Jakarta Sans', vars: { '--font-head': '"Plus Jakarta Sans", ' + SANS, '--font-body': '"Plus Jakarta Sans", ' + SANS, '--font-accent': '"Plus Jakarta Sans", ' + SANS } },
+        { id: 'editorial', name: 'Editorial Serif',  note: 'Playfair Display + Inter', vars: { '--font-head': '"Playfair Display", Georgia, serif', '--font-body': 'Inter, ' + SANS, '--font-accent': 'Inter, ' + SANS } },
+        { id: 'technical', name: 'Technical Mono',   note: 'Space Grotesk + JetBrains Mono', vars: { '--font-head': '"Space Grotesk", ' + SANS, '--font-body': '"Space Grotesk", ' + SANS, '--font-accent': '"JetBrains Mono", ui-monospace, monospace' } }
+      ];
+      var RADII = [
+        { id: 'sharp',    name: 'Sharp',    note: 'Architectural, 0px', vars: { '--r-btn': '0px', '--r-card': '0px', '--r-field': '0px', '--r-chip': '0px', '--r-avatar': '0px' } },
+        { id: 'balanced', name: 'Balanced', note: 'Modern, 8 to 12px',  vars: { '--r-btn': '10px', '--r-card': '12px', '--r-field': '10px', '--r-chip': '10px', '--r-avatar': '9999px' } },
+        { id: 'soft',     name: 'Soft',     note: 'Pill buttons, 24px cards', vars: { '--r-btn': '9999px', '--r-card': '24px', '--r-field': '16px', '--r-chip': '16px', '--r-avatar': '9999px' } }
+      ];
+      var CARDS = [
+        { id: 'clean', name: 'Clean borders', note: 'Flat, 1px borders', vars: { '--card-shadow': 'none', '--card-border': 'var(--color-border)', '--header-bg': 'var(--color-bg)', '--header-blur': 'none' } },
+        { id: 'glass', name: 'Elevated glass', note: 'Shadows and blur', vars: { '--card-shadow': '0 1px 2px rgb(15 23 42 / .06), 0 14px 32px -14px rgb(15 23 42 / .3)', '--card-border': 'color-mix(in srgb, var(--color-border) 40%, transparent)', '--header-bg': 'color-mix(in srgb, var(--color-bg) 78%, transparent)', '--header-blur': 'blur(14px)' } }
+      ];
+
+      var KEY = 'template-style-v1';
+      var DEFAULTS = { theme: 'indigo', font: 'geometric', radius: 'balanced', card: 'clean' };
+      var state = Object.assign({}, DEFAULTS);
+      try { Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+
+      function find(list, id) { return list.filter(function (x) { return x.id === id; })[0] || list[0]; }
+      function allVars() {
+        var t = find(THEMES, state.theme);
+        var v = { '--color-brand': t.brand, '--color-brand-hover': t.hover, '--color-brand-soft': t.soft, '--color-ink': t.ink, '--color-muted': t.muted, '--color-bg': t.bg, '--color-surface': t.surface, '--color-border': t.border, '--color-on-brand': t.onBrand };
+        return Object.assign(v, find(FONTS, state.font).vars, find(RADII, state.radius).vars, find(CARDS, state.card).vars);
+      }
+      function apply() {
+        var v = allVars(), root = document.documentElement;
+        Object.keys(v).forEach(function (k) { root.style.setProperty(k, v[k]); });
+        root.style.colorScheme = find(THEMES, state.theme).dark ? 'dark' : 'light';
+      }
+      function set(patch) {
+        Object.assign(state, patch); apply();
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      function reset() { state = Object.assign({}, DEFAULTS); apply(); try { localStorage.removeItem(KEY); } catch (e) {} }
+      function css() {
+        var v = allVars(), dark = find(THEMES, state.theme).dark;
+        var lines = Object.keys(v).map(function (k) { return '  ' + k + ': ' + v[k] + ';'; });
+        if (dark) lines.push('  color-scheme: dark;');
+        return ':root {\n' + lines.join('\n') + '\n}';
+      }
+      window.TPL = { THEMES: THEMES, FONTS: FONTS, RADII: RADII, CARDS: CARDS, state: function () { return state; }, set: set, reset: reset, css: css };
+      apply();
+    })();
+  </script>
+</head>
+
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-bg focus:px-4 focus:py-2">Skip to content</a>
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <header class="site-header sticky top-0 z-40 border-b border-border">
+    <div class="container-x flex h-16 items-center justify-between gap-8">
+      <a href="#top" class="flex items-center gap-2 text-brand">
+        <!-- Replace this SVG with your logo -->
+        <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="currentColor" />
+          <path class="s-on" d="M9 21c2-6 4-9 7-9s5 3 7 9" fill="none" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <span class="text-lg font-bold text-ink">BrandName</span>
+      </a>
+
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-8 text-sm font-medium">
+          <li><a class="text-muted hover:text-ink" href="#features">Features</a></li>
+          <li><a class="text-muted hover:text-ink" href="#how-it-works">How it works</a></li>
+          <li><a class="text-muted hover:text-ink" href="#testimonials">Testimonials</a></li>
+          <li><a class="text-muted hover:text-ink" href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="btn-primary hidden sm:inline-flex">Get in touch</a>
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+          class="r-chip border border-border p-2.5 text-ink hover:bg-surface md:hidden">
+          <span class="sr-only">Toggle menu</span>
+          <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <nav id="mobile-menu" aria-label="Mobile" class="hidden border-t border-border bg-bg md:hidden">
+      <ul class="container-x space-y-1 py-4">
+        <li><a class="block r-chip px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface" href="#features">Features</a></li>
+        <li><a class="block r-chip px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface" href="#how-it-works">How it works</a></li>
+        <li><a class="block r-chip px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface" href="#testimonials">Testimonials</a></li>
+        <li><a class="block r-chip px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface" href="#faq">FAQ</a></li>
+        <li class="pt-2"><a class="btn-primary w-full" href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO SECTION ================= -->
+    <section id="top" class="relative pt-16 sm:pt-24">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="grid-bg absolute inset-0"></div>
+        <div class="glow" style="top:-14rem;left:50%;width:52rem;height:52rem;margin-left:-26rem"></div>
+        <div class="glow" style="top:6rem;right:-10rem;width:28rem;height:28rem;opacity:.55"></div>
+      </div>
+
+      <div class="container-x relative">
+        <div class="mx-auto max-w-4xl text-center">
+          <p class="pill-shimmer reveal inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold text-ink" style="font-family:var(--font-accent)"><span class="text-brand" aria-hidden="true">&#10022;</span> Built for modern teams</p>
+          <h1 class="reveal mt-6 text-4xl font-extrabold tracking-tight leading-[1.08] text-balance sm:text-6xl lg:text-7xl" style="--d:80ms">
+            Your Main Value <span class="text-grad">Proposition Goes Here</span>
+          </h1>
+          <p class="reveal mx-auto mt-6 max-w-2xl text-lg/relaxed text-pretty" style="--d:160ms">
+            Explain in one or two sentences what BrandName does, who it is for, and the main result
+            customers can expect. Keep it short, specific, and free of jargon.
+          </p>
+          <div class="reveal mt-9 flex flex-wrap justify-center gap-3" style="--d:240ms">
+            <a href="#contact" class="btn-primary btn">Primary action</a>
+            <a href="#features" class="btn-secondary btn">Learn more</a>
+          </div>
+        </div>
+
+        <!-- Interactive product preview (replace with a real screenshot if you like) -->
+        <div class="reveal relative z-10 mx-auto mt-16 -mb-14 max-w-5xl sm:-mb-24" style="--d:320ms">
+          <div class="floaty chip-float chip-hide-sm z-20" style="top:-1rem;right:1rem"><span class="ico" style="width:1.4rem;height:1.4rem"><svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>New booking confirmed</div>
+          <div class="mock">
+            <div class="mock-bar">
+              <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+              <div class="mock-url hidden sm:block">yourdomain.com/dashboard</div>
+              <div class="ml-auto flex gap-1" role="tablist" aria-label="Preview sections">
+                <button type="button" role="tab" class="mock-tab" data-tab="overview" aria-selected="true">Overview</button>
+                <button type="button" role="tab" class="mock-tab" data-tab="activity" aria-selected="false">Activity</button>
+                <button type="button" role="tab" class="mock-tab" data-tab="team" aria-selected="false">Team</button>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-[11rem_1fr]">
+              <aside class="hidden space-y-3 border-r border-border bg-surface p-5 md:block" aria-hidden="true">
+                <div class="flex items-center gap-2"><span class="ico" style="background:var(--color-brand);color:var(--color-on-brand)"></span><span class="bar" style="width:4rem"></span></div>
+                <div class="bar bar-brand" style="width:80%"></div><div class="bar" style="width:65%"></div><div class="bar" style="width:75%"></div><div class="bar" style="width:55%"></div><div class="bar" style="width:70%"></div>
+              </aside>
+              <div class="p-5 sm:p-6">
+                <div data-panel="overview">
+                  <div class="grid gap-3 sm:grid-cols-3">
+                    <div class="mock-tile"><p class="text-xs">Total reach</p><p class="mt-1 text-2xl font-bold text-ink">12,480</p><span class="badge-soft r-avatar mt-2 inline-block px-2 py-0.5 text-xs font-semibold">+12.4%</span></div>
+                    <div class="mock-tile"><p class="text-xs">Conversions</p><p class="mt-1 text-2xl font-bold text-ink">1,284</p><span class="badge-soft r-avatar mt-2 inline-block px-2 py-0.5 text-xs font-semibold">+8.1%</span></div>
+                    <div class="mock-tile"><p class="text-xs">Satisfaction</p><p class="mt-1 text-2xl font-bold text-ink">98%</p><span class="badge-soft r-avatar mt-2 inline-block px-2 py-0.5 text-xs font-semibold">+2.0%</span></div>
+                  </div>
+                  <div class="mock-tile mt-3">
+                    <div class="flex items-end gap-2" style="height:7rem" aria-hidden="true">
+                      <span class="bar bar-brand flex-1" style="height:35%;border-radius:6px 6px 0 0;opacity:.45"></span><span class="bar bar-brand flex-1" style="height:55%;border-radius:6px 6px 0 0;opacity:.55"></span><span class="bar bar-brand flex-1" style="height:42%;border-radius:6px 6px 0 0;opacity:.5"></span><span class="bar bar-brand flex-1" style="height:70%;border-radius:6px 6px 0 0;opacity:.7"></span><span class="bar bar-brand flex-1" style="height:60%;border-radius:6px 6px 0 0;opacity:.6"></span><span class="bar bar-brand flex-1" style="height:85%;border-radius:6px 6px 0 0;opacity:.85"></span><span class="bar bar-brand flex-1" style="height:100%;border-radius:6px 6px 0 0"></span>
+                    </div>
+                  </div>
+                </div>
+                <div data-panel="activity" hidden class="space-y-3">
+                  <div class="mock-tile flex items-center gap-3"><span class="ico"></span><div class="flex-1 space-y-2"><div class="bar" style="width:55%"></div><div class="bar" style="width:35%;opacity:.6"></div></div><span class="badge-soft r-avatar px-2 py-0.5 text-xs font-semibold">New</span></div>
+                  <div class="mock-tile flex items-center gap-3"><span class="ico"></span><div class="flex-1 space-y-2"><div class="bar" style="width:65%"></div><div class="bar" style="width:40%;opacity:.6"></div></div><span class="text-xs">2h ago</span></div>
+                  <div class="mock-tile flex items-center gap-3"><span class="ico"></span><div class="flex-1 space-y-2"><div class="bar" style="width:48%"></div><div class="bar" style="width:30%;opacity:.6"></div></div><span class="text-xs">Yesterday</span></div>
+                  <div class="mock-tile flex items-center gap-3"><span class="ico"></span><div class="flex-1 space-y-2"><div class="bar" style="width:60%"></div><div class="bar" style="width:38%;opacity:.6"></div></div><span class="text-xs">2d ago</span></div>
+                </div>
+                <div data-panel="team" hidden class="grid gap-3 sm:grid-cols-2">
+                  <div class="mock-tile flex items-center gap-3"><span class="ico" style="width:2.6rem;height:2.6rem"></span><div class="flex-1 space-y-2"><div class="bar bar-brand" style="width:50%"></div><div class="bar" style="width:70%"></div></div></div>
+                  <div class="mock-tile flex items-center gap-3"><span class="ico" style="width:2.6rem;height:2.6rem"></span><div class="flex-1 space-y-2"><div class="bar bar-brand" style="width:60%"></div><div class="bar" style="width:55%"></div></div></div>
+                  <div class="mock-tile flex items-center gap-3"><span class="ico" style="width:2.6rem;height:2.6rem"></span><div class="flex-1 space-y-2"><div class="bar bar-brand" style="width:45%"></div><div class="bar" style="width:65%"></div></div></div>
+                  <div class="mock-tile flex items-center gap-3"><span class="ico" style="width:2.6rem;height:2.6rem"></span><div class="flex-1 space-y-2"><div class="bar bar-brand" style="width:55%"></div><div class="bar" style="width:50%"></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOCIAL PROOF STRIP ================= -->
+    <section aria-label="Trusted by" class="bg-surface pb-14 pt-24 sm:pb-16 sm:pt-40">
+      <div class="container-x">
+        <p class="reveal text-center text-sm font-semibold text-ink">Trusted by industry leaders</p>
+        <ul class="reveal mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6" style="--d:100ms">
+          <li><svg class="logo-mark h-7" viewBox="0 0 150 32" role="img" aria-label="Logoipsum placeholder logo" fill="currentColor"><circle cx="14" cy="16" r="11"/><text x="38" y="22" font-size="17" font-weight="700" style="font-family:var(--font-head)">Logoipsum</text></svg></li>
+          <li><svg class="logo-mark h-7" viewBox="0 0 150 32" role="img" aria-label="Northgrid placeholder logo" fill="currentColor"><rect x="3" y="5" width="22" height="22" rx="5"/><text x="38" y="22" font-size="17" font-weight="700" style="font-family:var(--font-head)">Northgrid</text></svg></li>
+          <li><svg class="logo-mark h-7" viewBox="0 0 150 32" role="img" aria-label="Acmeworks placeholder logo" fill="currentColor"><path d="M14 3l12 22H2z"/><text x="38" y="22" font-size="17" font-weight="700" style="font-family:var(--font-head)">Acmeworks</text></svg></li>
+          <li><svg class="logo-mark h-7" viewBox="0 0 150 32" role="img" aria-label="Lumina placeholder logo" fill="currentColor"><path d="M14 3l3.2 8.8L26 14l-8.8 3.2L14 26l-3.2-8.8L2 14l8.8-3.2z"/><text x="38" y="22" font-size="17" font-weight="700" style="font-family:var(--font-head)">Lumina</text></svg></li>
+          <li><svg class="logo-mark h-7" viewBox="0 0 150 32" role="img" aria-label="Vertex&amp;Co placeholder logo" fill="currentColor"><path d="M3 5h22v6H3zM3 15h14v6H3z"/><text x="38" y="22" font-size="17" font-weight="700" style="font-family:var(--font-head)">Vertex&amp;Co</text></svg></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES SECTION (BENTO GRID) ================= -->
+    <section id="features" class="section">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Features that help you grow</h2>
+          <p class="mt-4 text-lg text-pretty">
+            Use this space to introduce your three to six strongest benefits. Lead with what the
+            customer gains, then back it up with a short detail.
+          </p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 gap-5 md:grid-cols-12">
+          <!-- Feature One: growth chart -->
+          <div class="reveal md:col-span-7">
+            <article class="bento h-full transition-all duration-300 hover:-translate-y-1">
+              <div class="viz">
+                <svg viewBox="0 0 400 176" class="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="stop-brand" stop-opacity=".32"/><stop offset="1" class="stop-brand" stop-opacity="0"/></linearGradient></defs>
+                  <g class="s-line" fill="none" stroke-width="1"><path d="M0 44H400M0 88H400M0 132H400"/></g>
+                  <path d="M0 150C40 142 60 120 100 118S160 96 200 84 270 70 310 44 370 24 400 14V176H0Z" fill="url(#gArea)"/>
+                  <path class="s-brand" d="M0 150C40 142 60 120 100 118S160 96 200 84 270 70 310 44 370 24 400 14" fill="none" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                  <circle class="f-brand" cx="310" cy="44" r="5"/><circle class="f-tint" cx="310" cy="44" r="11" opacity=".5"/>
+                </svg>
+                <span class="chip-float" style="top:.9rem;right:1rem"><span class="text-brand">&#9650;</span> +24% this month</span>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold">Feature One</h3>
+              <p class="mt-2 max-w-md text-pretty">Describe the first benefit in one or two sentences so visitors understand the value quickly.</p>
+            </article>
+          </div>
+
+          <!-- Feature Two: floating notifications -->
+          <div class="reveal md:col-span-5" style="--d:80ms">
+            <article class="bento h-full transition-all duration-300 hover:-translate-y-1">
+              <div class="viz" aria-hidden="true">
+                <div class="notif" style="position:absolute;left:1rem;top:1rem;transform:rotate(-2deg)"><span class="ico"><svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span><div class="flex-1 space-y-1.5"><div class="bar" style="width:70%"></div><div class="bar" style="width:45%;opacity:.6"></div></div><span class="text-xs">now</span></div>
+                <div class="notif" style="position:absolute;right:1rem;bottom:1rem;transform:rotate(2deg)"><span class="ico"></span><div class="flex-1 space-y-1.5"><div class="bar bar-brand" style="width:55%"></div><div class="bar" style="width:65%;opacity:.6"></div></div><span class="text-xs">2m</span></div>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold">Feature Two</h3>
+              <p class="mt-2 text-pretty">Describe the second benefit. Keep each description a similar length so the cards stay balanced.</p>
+            </article>
+          </div>
+
+          <!-- Feature Three: interactive status -->
+          <div class="reveal md:col-span-4" style="--d:0ms">
+            <article class="bento h-full transition-all duration-300 hover:-translate-y-1">
+              <div class="viz flex flex-col items-center justify-center gap-4 p-4">
+                <div class="flex w-full items-center justify-between gap-3 rounded-[var(--r-chip)] border border-border bg-surface px-4 py-3">
+                  <div><p class="text-sm font-semibold text-ink">Service status</p><p class="text-xs" id="status-text">Active and accepting requests</p></div>
+                  <button type="button" id="status-switch" class="switch" role="switch" aria-checked="true" aria-label="Toggle service status"></button>
+                </div>
+                <span class="badge-soft r-avatar inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold" id="status-pill"><span class="inline-block size-2 rounded-full bg-brand"></span>Live</span>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold">Feature Three</h3>
+              <p class="mt-2 text-pretty">Describe the third benefit. Add or remove cards to match the number of features you have.</p>
+            </article>
+          </div>
+
+          <!-- Feature Four: icon badge cluster -->
+          <div class="reveal md:col-span-4" style="--d:80ms">
+            <article class="bento h-full transition-all duration-300 hover:-translate-y-1">
+              <div class="viz flex items-center justify-center" aria-hidden="true">
+                <div class="flex items-center">
+                  <span class="glass-badge" style="width:3.6rem;height:3.6rem"><svg class="size-7" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg></span>
+                  <span class="glass-badge" style="width:3.6rem;height:3.6rem;margin-left:-.9rem;background:var(--color-brand);color:var(--color-on-brand)"><svg class="size-7" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg></span>
+                  <span class="glass-badge" style="width:3.6rem;height:3.6rem;margin-left:-.9rem"><svg class="size-7" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 13.5V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 3.75V16.5m12-3V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 3.75V16.5m-6-9V3.75m0 3.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 9.75V10.5"/></svg></span>
+                  <span class="chip-float" style="position:static;margin-left:.75rem">+3 more</span>
+                </div>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold">Feature Four</h3>
+              <p class="mt-2 text-pretty">Describe a fourth benefit, such as speed, support, or flexibility, in a short sentence or two.</p>
+            </article>
+          </div>
+
+          <!-- Feature Five: progress ring -->
+          <div class="reveal md:col-span-4" style="--d:160ms">
+            <article class="bento h-full transition-all duration-300 hover:-translate-y-1">
+              <div class="viz flex items-center justify-center gap-6" aria-hidden="true">
+                <svg viewBox="0 0 80 80" class="size-24"><circle class="s-line" cx="40" cy="40" r="32" fill="none" stroke-width="9"/><circle class="s-brand" cx="40" cy="40" r="32" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="157 201" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--color-ink);font-family:var(--font-head)">78%</text></svg>
+                <div class="w-24 space-y-3"><div class="bar bar-brand" style="width:100%"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:85%;opacity:.6"></div></div>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold">Feature Five</h3>
+              <p class="mt-2 text-pretty">Describe a fifth benefit. A measurable result here, like a percentage or time saved, builds trust.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS SECTION ================= -->
+    <section id="how-it-works" class="section bg-surface">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">How it works</h2>
+          <p class="mt-4 text-lg text-pretty">Three simple steps from first contact to results.</p>
+        </div>
+
+        <div class="relative mt-14">
+          <div class="progress-line absolute hidden md:block" style="left:16%;right:16%;top:3rem" aria-hidden="true"></div>
+          <ol class="relative grid grid-cols-1 gap-6 md:grid-cols-3">
+          <li class="reveal" style="--d:0ms">
+            <div class="card relative z-10 h-full">
+              <span class="watermark" aria-hidden="true">01</span>
+              <span class="glass-badge"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672 13.684 16.6m0 0-2.51 2.225.569-9.47 5.227 7.917-3.286-.672ZM12 2.25V4.5m5.834.166-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243-1.59-1.59"/></svg></span>
+              <h3 class="mt-5 text-lg font-semibold">Step One</h3>
+              <p class="mt-2 text-pretty">Explain what the customer does first, such as booking, signing up, or sending a request.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--d:120ms">
+            <div class="card relative z-10 h-full">
+              <span class="watermark" aria-hidden="true">02</span>
+              <span class="glass-badge"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg></span>
+              <h3 class="mt-5 text-lg font-semibold">Step Two</h3>
+              <p class="mt-2 text-pretty">Explain what you do next, and what the customer can expect while they wait.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--d:240ms">
+            <div class="card relative z-10 h-full">
+              <span class="watermark" aria-hidden="true">03</span>
+              <span class="glass-badge"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
+              <h3 class="mt-5 text-lg font-semibold">Step Three</h3>
+              <p class="mt-2 text-pretty">Explain the result: what the customer gets and how they can follow up with you.</p>
+            </div>
+          </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS SECTION ================= -->
+    <section id="testimonials" class="section">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">What customers say</h2>
+          <p class="mt-4 text-lg text-pretty">Replace these placeholders with real quotes from real customers.</p>
+        </div>
+
+        <ul class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <li class="reveal" style="--d:0ms">
+            <figure class="card relative flex h-full flex-col">
+              <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.17 6.17A5.5 5.5 0 0 0 3 11.5V18a1 1 0 0 0 1 1h6.5a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H6.06a3.5 3.5 0 0 1 2.35-2.79 1 1 0 1 0-.62-1.9Zm10 0A5.5 5.5 0 0 0 13 11.5V18a1 1 0 0 0 1 1h6.5a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-4.44a3.5 3.5 0 0 1 2.35-2.79 1 1 0 1 0-.62-1.9Z"/></svg>
+              <div class="flex gap-0.5" aria-label="Rated 5 out of 5 stars"><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg></div>
+              <blockquote class="relative mt-4 flex-1 text-pretty text-ink">&ldquo;Write a short, specific quote here about the result the customer got and how easy it was to work with you.&rdquo;</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3">
+                <span class="badge-soft r-avatar inline-flex size-11 items-center justify-center text-sm font-bold" aria-hidden="true">CN</span>
+                <div>
+                  <p class="text-sm font-semibold text-ink">Client Name</p>
+                  <p class="text-xs">CEO at Company</p>
+                </div>
+                <span class="badge-soft r-avatar ml-auto inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold"><svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>Verified client</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="reveal" style="--d:100ms">
+            <figure class="card relative flex h-full flex-col">
+              <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.17 6.17A5.5 5.5 0 0 0 3 11.5V18a1 1 0 0 0 1 1h6.5a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H6.06a3.5 3.5 0 0 1 2.35-2.79 1 1 0 1 0-.62-1.9Zm10 0A5.5 5.5 0 0 0 13 11.5V18a1 1 0 0 0 1 1h6.5a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-4.44a3.5 3.5 0 0 1 2.35-2.79 1 1 0 1 0-.62-1.9Z"/></svg>
+              <div class="flex gap-0.5" aria-label="Rated 5 out of 5 stars"><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg></div>
+              <blockquote class="relative mt-4 flex-1 text-pretty text-ink">&ldquo;A second quote, ideally from a different type of customer, mentioning a different benefit from the first.&rdquo;</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3">
+                <span class="badge-soft r-avatar inline-flex size-11 items-center justify-center text-sm font-bold" aria-hidden="true">CN</span>
+                <div>
+                  <p class="text-sm font-semibold text-ink">Client Name</p>
+                  <p class="text-xs">Founder at Company</p>
+                </div>
+                <span class="badge-soft r-avatar ml-auto inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold"><svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>Verified client</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="reveal" style="--d:200ms">
+            <figure class="card relative flex h-full flex-col">
+              <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.17 6.17A5.5 5.5 0 0 0 3 11.5V18a1 1 0 0 0 1 1h6.5a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H6.06a3.5 3.5 0 0 1 2.35-2.79 1 1 0 1 0-.62-1.9Zm10 0A5.5 5.5 0 0 0 13 11.5V18a1 1 0 0 0 1 1h6.5a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-4.44a3.5 3.5 0 0 1 2.35-2.79 1 1 0 1 0-.62-1.9Z"/></svg>
+              <div class="flex gap-0.5" aria-label="Rated 5 out of 5 stars"><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="#F59E0B" aria-hidden="true"><path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z" /></svg></div>
+              <blockquote class="relative mt-4 flex-1 text-pretty text-ink">&ldquo;A third quote. Honest, specific feedback builds more trust than a perfect-sounding review.&rdquo;</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3">
+                <span class="badge-soft r-avatar inline-flex size-11 items-center justify-center text-sm font-bold" aria-hidden="true">CN</span>
+                <div>
+                  <p class="text-sm font-semibold text-ink">Client Name</p>
+                  <p class="text-xs">Manager at Company</p>
+                </div>
+                <span class="badge-soft r-avatar ml-auto inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold"><svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>Verified client</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= FAQ SECTION ================= -->
+    <section id="faq" class="section bg-surface">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Frequently asked questions</h2>
+          <p class="mt-4 text-lg text-pretty">Answer the questions customers ask most before they get in touch.</p>
+        </div>
+
+        <div class="mx-auto mt-14 max-w-3xl space-y-3" id="faq-list">
+          <div class="faq-item reveal open" style="--d:0ms">
+            <h3><button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span>What does BrandName offer?</span><span class="faq-icon" aria-hidden="true"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Give a clear, direct answer in two or three sentences. Mention prices, timelines, or service areas if customers often ask about them.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:60ms">
+            <h3><button type="button" class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>How do I get started?</span><span class="faq-icon" aria-hidden="true"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Point people to the contact form below, or to the phone number or email address they should use.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:120ms">
+            <h3><button type="button" class="faq-q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>How much does it cost?</span><span class="faq-icon" aria-hidden="true"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Explain how pricing works, or say that you provide a free quote and what the customer needs to share to get one.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:180ms">
+            <h3><button type="button" class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>What if I need help after I start?</span><span class="faq-icon" aria-hidden="true"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+            <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Describe your support options, response times, and how customers can reach you.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="section">
+      <div class="container-x">
+        <div class="lux reveal mx-auto max-w-6xl">
+          <div class="lux-inner grid grid-cols-1 md:grid-cols-2">
+            <div class="lux-panel p-8 sm:p-12">
+              <div class="glow" style="top:-6rem;right:-6rem;width:22rem;height:22rem;opacity:.9" aria-hidden="true"></div>
+              <div class="relative">
+                <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Get in touch</h2>
+                <p class="mt-4 text-lg text-pretty">
+                  Tell visitors what happens after they send a message and how quickly you usually reply.
+                </p>
+                <dl class="mt-10 space-y-5">
+                  <div>
+                    <dt class="sr-only">Phone number</dt>
+                    <dd class="flex items-center gap-4"><span class="lux-ico"><svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg></span><span class="font-medium" style="color:var(--color-bg)">+00 000 000 0000</span></dd>
+                  </div>
+                  <div>
+                    <dt class="sr-only">Email</dt>
+                    <dd class="flex items-center gap-4"><span class="lux-ico"><svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg></span><span class="font-medium" style="color:var(--color-bg)">hello@yourdomain.com</span></dd>
+                  </div>
+                  <div>
+                    <dt class="sr-only">Address</dt>
+                    <dd class="flex items-center gap-4"><span class="lux-ico"><svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg></span><span class="font-medium" style="color:var(--color-bg)">123 Your Street, City, Country</span></dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <div class="p-6 sm:p-10">
+          <!-- Tabs -->
+          <div role="tablist" aria-label="Contact method" class="r-chip grid grid-cols-2 gap-1 bg-surface p-1">
+            <button type="button" role="tab" id="tab-wa" aria-controls="wa-form" aria-selected="true" class="tab-btn px-4 py-2.5 text-sm font-semibold">WhatsApp</button>
+            <button type="button" role="tab" id="tab-email" aria-controls="email-form" aria-selected="false" class="tab-btn px-4 py-2.5 text-sm font-semibold">Email</button>
+          </div>
+
+          <!-- WhatsApp form: opens WhatsApp with the message pre-filled -->
+          <form id="wa-form" role="tabpanel" aria-labelledby="tab-wa" class="mt-6 space-y-4" novalidate>
+            <div>
+              <label class="block text-sm font-medium text-ink" for="wa-name">Name</label>
+              <input class="input" id="wa-name" type="text" autocomplete="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-ink" for="wa-topic">What do you need?</label>
+              <select class="input" id="wa-topic">
+                <option>General enquiry</option>
+                <option>Request a quote</option>
+                <option>Book a service</option>
+                <option>Support</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-ink" for="wa-message">Message</label>
+              <textarea class="input resize-none" id="wa-message" rows="4" placeholder="Tell us a bit more" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full">Send on WhatsApp</button>
+            <p class="form-status hidden r-chip bg-brand-soft px-4 py-3 text-sm font-medium text-brand" role="status"></p>
+          </form>
+
+          <!-- Email form: opens the visitor's email app with the message pre-filled -->
+          <form id="email-form" role="tabpanel" aria-labelledby="tab-email" class="mt-6 hidden space-y-4" novalidate>
+            <div>
+              <label class="block text-sm font-medium text-ink" for="em-name">Name</label>
+              <input class="input" id="em-name" type="text" autocomplete="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-ink" for="em-email">Your email</label>
+              <input class="input" id="em-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-ink" for="em-subject">Subject</label>
+              <input class="input" id="em-subject" type="text" placeholder="How can we help?" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-ink" for="em-message">Message</label>
+              <textarea class="input resize-none" id="em-message" rows="4" placeholder="Your message" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full">Send email</button>
+            <p class="form-status hidden r-chip bg-brand-soft px-4 py-3 text-sm font-medium text-brand" role="status"></p>
+          </form>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-border bg-bg">
+    <div class="container-x flex flex-col items-center justify-between gap-4 py-8 text-sm sm:flex-row">
+      <p>&copy; <span id="year">2026</span> BrandName. All rights reserved.</p>
+      <ul class="flex gap-6">
+        <li><button type="button" class="link-btn" data-open="privacy-modal">Privacy policy</button></li>
+        <li><button type="button" class="link-btn" data-open="terms-modal">Terms &amp; Conditions</button></li>
+        <li><button type="button" class="link-btn" id="cookie-settings">Cookie settings</button></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ================= COOKIE BANNER (example) ================= -->
+  <div id="cookie-banner" class="cookie" role="region" aria-label="Cookie consent" hidden>
+    <p class="text-sm font-semibold text-ink">We use cookies</p>
+    <p class="mt-1 text-sm">
+      We use essential cookies to make this site work, and optional analytics cookies to understand how it is used.
+      You can accept all or keep essential only. Read our
+      <button type="button" class="link-btn text-brand underline" data-open="privacy-modal">Privacy Policy</button>.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <button type="button" class="btn btn-primary" id="cookie-accept">Accept all</button>
+      <button type="button" class="btn btn-secondary" id="cookie-reject">Essential only</button>
+    </div>
+  </div>
+
+  <!-- ================= PRIVACY POLICY (example text, replace with your own) ================= -->
+  <dialog id="privacy-modal" class="legal" aria-labelledby="privacy-title">
+    <div class="legal-head"><h2 id="privacy-title">Privacy Policy</h2><button type="button" class="legal-x" data-close aria-label="Close">&times;</button></div>
+    <div class="legal-body">
+      <p class="legal-note"><strong>Example template only.</strong> This is placeholder text, not legal advice. Replace every [bracketed item] and have a qualified legal professional review it before you publish.</p>
+      <p class="mt-4"><strong>Last updated:</strong> [Date]</p>
+
+      <h3>1. Who we are</h3>
+      <p>BrandName ("we", "us") is the responsible party for personal information collected through this website. Registered name: [Legal Business Name]. Address: [Business Address]. Contact: <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>. Information Officer: [Name and email].</p>
+
+      <h3>2. What information we collect</h3>
+      <ul>
+        <li>Information you give us: your name, email address, phone number and the message you send through our contact forms.</li>
+        <li>Technical information: your IP address, browser type, device and pages visited, collected through cookies and similar tools.</li>
+      </ul>
+
+      <h3>3. How we use your information</h3>
+      <ul>
+        <li>To respond to your enquiries and provide quotes or services you ask for.</li>
+        <li>To run, secure and improve our website.</li>
+        <li>To meet legal and accounting obligations.</li>
+        <li>To send marketing messages only where you have agreed or the law allows, and you can opt out at any time.</li>
+      </ul>
+
+      <h3>4. Legal basis for processing</h3>
+      <p>We process personal information with your consent, to perform or enter into a contract with you, to comply with the law, or where we have a legitimate interest that does not override your rights. [Align this with POPIA (South Africa), GDPR/UK GDPR, or the laws that apply to you.]</p>
+
+      <h3>5. How our contact forms work</h3>
+      <p>The WhatsApp form opens WhatsApp on your device with your message ready to send, and the email form opens your own email app. Nothing is sent until you press send there. Messages then pass through WhatsApp or your email provider and are subject to their privacy policies. [Update this section if you connect a form service that stores submissions.]</p>
+
+      <h3>6. Cookies and third-party services</h3>
+      <p>We use essential cookies for the site to work, and optional analytics cookies only if you accept them in the cookie banner. You can change your choice at any time with "Cookie settings" in the footer. This site also loads fonts and code libraries from third-party servers (such as Google Fonts and a CDN), which may receive your IP address. [List the analytics, advertising or chat tools you actually use.]</p>
+
+      <h3>7. Sharing your information</h3>
+      <p>We do not sell personal information. We share it only with service providers who help us run the business (for example hosting, email, analytics and payment providers), professional advisers, and authorities where the law requires. These providers must protect your information.</p>
+
+      <h3>8. International transfers</h3>
+      <p>Some providers may store or process information outside your country. Where this happens we take steps to make sure it stays protected in line with applicable law. [Edit to match your providers.]</p>
+
+      <h3>9. Retention</h3>
+      <p>We keep personal information only as long as needed for the purposes above or as the law requires, then delete or anonymise it. [State your retention periods.]</p>
+
+      <h3>10. Security</h3>
+      <p>We use reasonable technical and organisational measures to protect personal information. No online system is completely secure, so we cannot guarantee absolute security.</p>
+
+      <h3>11. Your rights</h3>
+      <p>Depending on where you live, you may ask to access, correct, delete or restrict the use of your personal information, object to its processing, withdraw consent, or request a copy of it. Email us at the address above and we will respond within a reasonable time. You may also complain to your data protection authority, for example the Information Regulator in South Africa (inforegulator.org.za) or your local supervisory authority.</p>
+
+      <h3>12. Children</h3>
+      <p>This website is not directed at children under 18, and we do not knowingly collect their personal information.</p>
+
+      <h3>13. Changes to this policy</h3>
+      <p>We may update this policy from time to time. The "Last updated" date at the top shows when it last changed.</p>
+    </div>
+  </dialog>
+
+  <!-- ================= TERMS & CONDITIONS (example text, replace with your own) ================= -->
+  <dialog id="terms-modal" class="legal" aria-labelledby="terms-title">
+    <div class="legal-head"><h2 id="terms-title">Terms &amp; Conditions</h2><button type="button" class="legal-x" data-close aria-label="Close">&times;</button></div>
+    <div class="legal-body">
+      <p class="legal-note"><strong>Example template only.</strong> This is placeholder text, not legal advice. Replace every [bracketed item] and have a qualified legal professional review it before you publish.</p>
+      <p class="mt-4"><strong>Last updated:</strong> [Date]</p>
+
+      <h3>1. Acceptance of these terms</h3>
+      <p>By using this website you agree to these Terms &amp; Conditions. If you do not agree, please do not use the site.</p>
+
+      <h3>2. About us</h3>
+      <p>This website is operated by [Legal Business Name], trading as BrandName, [Business Address]. Contact: <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>.</p>
+
+      <h3>3. Use of the website</h3>
+      <ul>
+        <li>You may use the site only for lawful purposes.</li>
+        <li>You must not attempt to disrupt, hack or misuse the site or its forms.</li>
+        <li>You must give accurate information when you contact us.</li>
+      </ul>
+
+      <h3>4. Services, quotes and pricing</h3>
+      <p>Information on this site is general and may change without notice. Quotes are valid for [number] days and depend on the scope you give us. A binding agreement exists only once we confirm it in writing. [Add your deposit, payment, cancellation and refund terms.]</p>
+
+      <h3>5. Intellectual property</h3>
+      <p>All content on this site, including text, logos, images and design, belongs to us or our licensors and may not be copied or reused without our written permission.</p>
+
+      <h3>6. Communications</h3>
+      <p>When you message us through WhatsApp, email or the contact forms, you agree that we may reply to you using the details you provide.</p>
+
+      <h3>7. Third-party links and services</h3>
+      <p>This site may link to third-party websites and services. We do not control them and are not responsible for their content or practices.</p>
+
+      <h3>8. Disclaimer</h3>
+      <p>The site is provided "as is" and "as available". We do not promise that it will be uninterrupted, error-free or always up to date, to the extent the law allows.</p>
+
+      <h3>9. Limitation of liability</h3>
+      <p>To the fullest extent permitted by law, we are not liable for indirect or consequential loss arising from your use of the site. Nothing in these terms limits any liability that cannot lawfully be limited, including your rights under consumer protection law. [Have this clause reviewed for your country.]</p>
+
+      <h3>10. Governing law</h3>
+      <p>These terms are governed by the laws of [Country, e.g. the Republic of South Africa], and the courts of [Region/City] have jurisdiction, subject to any mandatory consumer rights.</p>
+
+      <h3>11. Changes</h3>
+      <p>We may update these terms from time to time. Continued use of the site after a change means you accept the updated terms.</p>
+
+      <h3>12. Contact</h3>
+      <p>Questions about these terms? Email <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>.</p>
+    </div>
+  </dialog>
+
+  <!-- ================= LIVE THEME CUSTOMIZER (remove this block and its script before launch) ================= -->
+  <div class="cz" id="cz">
+    <section id="cz-panel" class="cz-panel" aria-label="Live theme customizer" hidden>
+      <div class="cz-head"><span>Customize style</span><button type="button" class="cz-x" id="cz-close" aria-label="Close customizer">&times;</button></div>
+      <div class="cz-body" id="cz-body"></div>
+    </section>
+    <button type="button" class="cz-pill" id="cz-toggle" aria-expanded="false" aria-controls="cz-panel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      Customize Style
+    </button>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // Mobile menu
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    // FAQ accordion: one open at a time, smooth height animation via CSS
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => item.querySelector('.faq-q').addEventListener('click', () => {
+      const willOpen = !item.classList.contains('open');
+      faqItems.forEach(o => { o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+      if (willOpen) { item.classList.add('open'); item.querySelector('.faq-q').setAttribute('aria-expanded', 'true'); }
+    }));
+
+    // Hero preview tabs
+    const mockTabs = document.querySelectorAll('.mock-tab');
+    mockTabs.forEach(t => t.addEventListener('click', () => {
+      mockTabs.forEach(o => o.setAttribute('aria-selected', String(o === t)));
+      document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+    }));
+
+    // Interactive status switch in the bento grid
+    const sw = document.getElementById('status-switch');
+    sw.addEventListener('click', () => {
+      const on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(on));
+      document.getElementById('status-text').textContent = on ? 'Active and accepting requests' : 'Paused for now';
+      document.getElementById('status-pill').lastChild.textContent = on ? 'Live' : 'Paused';
+    });
+
+    // Scroll reveal: fade and slide up
+    const revealEls = document.querySelectorAll('.reveal, .progress-line');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => io.observe(el));
+    } else { revealEls.forEach(el => el.classList.add('in')); }
+
+    // ===== LIVE CUSTOMIZER =====
+    (function () {
+      var T = window.TPL, panel = document.getElementById('cz-panel'), toggle = document.getElementById('cz-toggle'), body = document.getElementById('cz-body');
+      var groups = [
+        { key: 'theme',  title: 'Color theme',  list: T.THEMES, cols: '' },
+        { key: 'font',   title: 'Typography',   list: T.FONTS,  cols: '' },
+        { key: 'radius', title: 'Corner shape', list: T.RADII,  cols: '' },
+        { key: 'card',   title: 'Card style',   list: T.CARDS,  cols: 'two' }
+      ];
+      groups.forEach(function (g) {
+        var wrap = document.createElement('div'); wrap.className = 'cz-group';
+        wrap.innerHTML = '<div class="cz-title">' + g.title + '</div><div class="cz-grid ' + g.cols + '"></div>';
+        var grid = wrap.lastChild;
+        g.list.forEach(function (o) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'cz-opt';
+          b.dataset.key = g.key; b.dataset.id = o.id;
+          var dot = g.key === 'theme' ? '<span class="cz-dot" style="background:' + o.brand + '"></span>' : '';
+          b.innerHTML = dot + '<span>' + o.name + '<small>' + (o.tag || o.note) + '</small></span>';
+          b.addEventListener('click', function () { var p = {}; p[g.key] = o.id; T.set(p); refresh(); });
+          grid.appendChild(b);
+        });
+        body.appendChild(wrap);
+      });
+      var actions = document.createElement('div'); actions.className = 'cz-actions';
+      actions.innerHTML = '<button type="button" class="cz-copy" id="cz-copy">Copy Current CSS Variables</button><button type="button" class="cz-reset" id="cz-reset">Reset to default</button>';
+      body.appendChild(actions);
+
+      function refresh() {
+        var st = T.state();
+        body.querySelectorAll('.cz-opt').forEach(function (b) { b.setAttribute('aria-pressed', String(st[b.dataset.key] === b.dataset.id)); });
+      }
+      function setOpen(open) { panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); }
+      toggle.addEventListener('click', function () { setOpen(panel.hidden); });
+      document.getElementById('cz-close').addEventListener('click', function () { setOpen(false); toggle.focus(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+
+      document.getElementById('cz-reset').addEventListener('click', function () { T.reset(); refresh(); });
+      var copyBtn = document.getElementById('cz-copy');
+      copyBtn.addEventListener('click', function () {
+        var text = T.css();
+        function done() { copyBtn.textContent = 'Copied!'; setTimeout(function () { copyBtn.textContent = 'Copy Current CSS Variables'; }, 1800); }
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) { copyBtn.textContent = 'Copy failed'; }
+          document.body.removeChild(ta);
+        }
+      });
+      refresh();
+    })();
+
+    // ===== CONTACT SETTINGS: EDIT THESE TWO LINES =====
+    const WHATSAPP_NUMBER = '27000000000';      // country code + number, digits only (no + or spaces)
+    const CONTACT_EMAIL   = 'hello@yourdomain.com';
+    const BRAND           = 'BrandName';
+    // ==================================================
+
+    // Tabs
+    const tabs = { wa: ['tab-wa', 'wa-form'], email: ['tab-email', 'email-form'] };
+    function showTab(key) {
+      Object.entries(tabs).forEach(([k, [tabId, formId]]) => {
+        const on = k === key;
+        document.getElementById(tabId).setAttribute('aria-selected', String(on));
+        document.getElementById(formId).classList.toggle('hidden', !on);
+      });
+    }
+    document.getElementById('tab-wa').addEventListener('click', () => showTab('wa'));
+    document.getElementById('tab-email').addEventListener('click', () => showTab('email'));
+
+    function check(form) {
+      const note = form.querySelector('.form-status');
+      note.classList.remove('hidden');
+      if (!form.checkValidity()) {
+        note.textContent = 'Please fill in every field (with a valid email where asked).';
+        return null;
+      }
+      note.textContent = 'Opening now. If nothing happens, check your pop-up or app settings.';
+      return note;
+    }
+
+    // WhatsApp form -> opens wa.me with the message pre-filled
+    document.getElementById('wa-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!check(e.target)) return;
+      const text = `Hi ${BRAND}, my name is ${document.getElementById('wa-name').value.trim()}.\n` +
+        `Enquiry: ${document.getElementById('wa-topic').value}\n\n` +
+        document.getElementById('wa-message').value.trim();
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+
+    // Email form -> opens the visitor's email app with everything pre-filled
+    document.getElementById('email-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!check(e.target)) return;
+      const body = `Name: ${document.getElementById('em-name').value.trim()}\n` +
+        `Email: ${document.getElementById('em-email').value.trim()}\n\n` +
+        document.getElementById('em-message').value.trim();
+      const subject = document.getElementById('em-subject').value.trim();
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    // ===== LEGAL MODALS + COOKIE BANNER =====
+    (function () {
+      var KEY = 'cookie-consent-v1';
+      var banner = document.getElementById('cookie-banner');
+
+      // Open / close modals
+      document.addEventListener('click', function (e) {
+        var opener = e.target.closest('[data-open]');
+        if (opener) { var d = document.getElementById(opener.dataset.open); if (d && !d.open) d.showModal(); return; }
+        if (e.target.closest('[data-close]')) { e.target.closest('dialog').close(); return; }
+        if (e.target.tagName === 'DIALOG') e.target.close(); // click on backdrop
+      });
+
+      // Put your analytics here: it only runs if the visitor accepted all cookies.
+      function onConsent(choice) {
+        if (choice.analytics) {
+          // Example: load Google Analytics or Plausible here.
+        }
+      }
+      function save(analytics) {
+        var choice = { necessary: true, analytics: analytics, date: new Date().toISOString() };
+        try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) {}
+        banner.hidden = true; onConsent(choice);
+      }
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+      if (saved) { onConsent(saved); } else { setTimeout(function () { banner.hidden = false; }, 800); }
+
+      document.getElementById('cookie-accept').addEventListener('click', function () { save(true); });
+      document.getElementById('cookie-reject').addEventListener('click', function () { save(false); });
+      document.getElementById('cookie-settings').addEventListener('click', function () { banner.hidden = false; });
+    })();
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
